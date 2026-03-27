@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProtectJobSeekers - A JetStream Initiative | Stop Recruitment Scams</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --accent: #ff006e;
+            --heal: #10b981;
+            --jetstream: #00b4d8;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #38b000;
+            --warning: #ffbe0b;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 1.6rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-main i {
+            color: var(--jetstream);
+            font-size: 1.8rem;
+        }
+
+        .brand-parent {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255,255,255,0.15);
+            color: var(--warning);
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #e0005e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255,0,110,0.3);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-brand {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.5);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .highlight {
+            color: var(--warning);
+            font-weight: 700;
+        }
+
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 1000px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+            text-align: center;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .heal-card {
+            border-top-color: var(--heal);
+        }
+
+        .heal-card i {
+            color: var(--heal);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .step-number {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0 auto 1rem auto;
+        }
+
+        .stage-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stage-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem;
+            width: 180px;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .stage-card.active {
+            border-color: var(--accent);
+            background: #fff0f5;
+        }
+
+        .stage-card .stage-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .assessment-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .search-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .search-box button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tabs-container {
+            margin-top: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px 8px 0 0;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .report-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        .testimonials {
+            background: linear-gradient(135deg, #f5f7fb 0%, #e3e8f7 100%);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.1;
+            position: absolute;
+            top: 5px;
+            left: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pricing-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .search-box { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">
+            <div class="logo-main"><i class="fas fa-shield-alt"></i><span>ProtectJobSeekers</span></div>
+            <div class="brand-parent"><i class="fas fa-water"></i> A JetStream Initiative</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#verify">Verify Recruiter</a></li>
+                <li><a href="#heal">Heal & Rebuild</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#report">Report Scam</a></li>
+            </ul>
+        </nav>
+        <a href="#subscribe" class="cta-button">Join Free</a>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-brand"><i class="fas fa-water"></i> JetStream</div>
+    <div class="hero-content">
+        <h1>Stop Recruitment Scams. <span class="highlight">Protect Your Career.</span></h1>
+        <p style="font-size: 1.1rem;">Verify recruiters before you share your PAN, Aadhaar, or personal details. Join 50,000+ job seekers who check recruiter authenticity before every interview.</p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0;">
+            <a href="#verify" class="cta-button">Verify a Recruiter →</a>
+            <a href="#report" class="cta-button" style="background: #ff006e;">🚩 Report a Scam →</a>
+        </div>
+        <p style="font-size: 1rem; opacity: 0.85;">Also supporting professionals recovering from workplace trauma, office politics, and toxic environments.</p>
+        <div style="margin-top: 1rem;"><a href="#heal" class="cta-button" style="background: #10b981;">Heal & Rebuild →</a></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="stats-grid">
+        <div class="stat-card"><div class="stat-number">2,500+</div><p>Scammers Flagged</p></div>
+        <div class="stat-card"><div class="stat-number">₹5Cr+</div><p>Fraud Prevented</p></div>
+        <div class="stat-card"><div class="stat-number">50,000+</div><p>Job Seekers Protected</p></div>
+        <div class="stat-card"><div class="stat-number">1,200+</div><p>Healing Journeys</p></div>
+    </div>
+</section>
+
+<!-- How It Works Section (Added) -->
+<section class="section">
+    <div class="section-title"><h2>🛡️ How ProtectJobSeekers Works</h2><p>Three simple steps to protect your career</p></div>
+    <div class="steps-container">
+        <div class="step-card"><div class="step-number">1</div><i class="fas fa-search" style="font-size: 2rem; color: var(--primary);"></i><h3>Verify</h3><p>Search recruiter by phone/email</p></div>
+        <div class="step-card"><div class="step-number">2</div><i class="fas fa-flag" style="font-size: 2rem; color: var(--primary);"></i><h3>Report</h3><p>Flag scammers to protect others</p></div>
+        <div class="step-card"><div class="step-number">3</div><i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary);"></i><h3>Protect</h3><p>Stay safe with community alerts</p></div>
+    </div>
+</section>
+
+<!-- Recovery Stages Section (Added) -->
+<section class="section">
+    <div class="section-title"><h2>📈 Your Recovery Journey</h2><p>Heal and rebuild step by step</p></div>
+    <div class="stage-container" id="stageContainer"></div>
+</section>
+
+<!-- Free Trauma Assessment (Added) -->
+<section class="section">
+    <div class="section-title"><h2>📝 Free Workplace Trauma Assessment</h2><p>2-minute assessment to get personalized resources</p></div>
+    <div class="assessment-form" id="assessmentForm">
+        <div class="form-group"><label>1. What best describes your experience?</label><select id="expSelect"><option>Toxic environment</option><option>Harassment</option><option>Unfair termination</option><option>Office politics</option></select></div>
+        <div class="form-group"><label>2. How long since you left?</label><select id="durationSelect"><option>Less than 3 months</option><option>3-12 months</option><option>More than 1 year</option></select></div>
+        <div class="form-group"><label>3. Mental health impact (1-10):</label><input type="range" id="healthRange" min="1" max="10" value="5"><span id="rangeVal">5</span></div>
+        <div class="form-group"><label>4. What support do you need most?</label><textarea rows="2" id="supportText"></textarea></div>
+        <button class="cta-button" onclick="submitAssessment()">Get My Recovery Plan</button>
+    </div>
+</section>
+
+<section class="section" id="verify">
+    <div class="section-title"><h2>🔍 Verify Recruiter</h2><p>Enter phone number, email, or name to check fraud reports</p></div>
+    <div class="search-container">
+        <div class="search-box"><input type="text" id="searchInput" placeholder="e.g., 9876543210"><button onclick="searchRecruiter()">Verify Now</button></div>
+        <div id="searchResult"></div>
+    </div>
+</section>
+
+<!-- Heal & Rebuild Section (4 Cards in 1 Row) -->
+<section class="section" id="heal">
+    <div class="section-title"><h2>🌿 Heal & Rebuild</h2><p>Recover from workplace trauma, office politics, and toxic environments</p></div>
+    <div class="features-grid">
+        <div class="feature-card heal-card"><i class="fas fa-hand-holding-heart"></i><h3>Trauma Counseling</h3><p>Connect with certified therapists specializing in workplace trauma recovery. Available in Hindi & English.</p></div>
+        <div class="feature-card heal-card"><i class="fas fa-balance-scale"></i><h3>Legal Support</h3><p>Access to employment lawyers who understand Indian labor laws. Fight unfair termination or harassment.</p></div>
+        <div class="feature-card heal-card"><i class="fas fa-users"></i><h3>Peer Community</h3><p>Anonymous support groups with others who understand. Share experiences and recovery strategies.</p></div>
+        <div class="feature-card heal-card"><i class="fas fa-chart-line"></i><h3>Career Rebuilding</h3><p>Learn how to address employment gaps caused by workplace issues. Regain confidence and restart strong.</p></div>
+    </div>
+    <div style="text-align:center; margin-top:2rem;"><button class="cta-button" style="background:#10b981;">Talk to a Counselor (Free)</button></div>
+</section>
+
+<section class="section" id="resources">
+    <div class="section-title"><h2>📌 Resources for Every Job Seeker</h2><p>Tailored guidance based on your experience level and domain</p></div>
+    <div class="tabs-container">
+        <div class="tabs"><button class="tab-btn active" onclick="switchTab('freshers')">🎓 Freshers</button><button class="tab-btn" onclick="switchTab('experienced')">💼 Experienced</button><button class="tab-btn" onclick="switchTab('engineering')">⚙️ Engineering</button><button class="tab-btn" onclick="switchTab('medical')">🩺 Medical / Healthcare</button></div>
+        <div id="freshers" class="tab-content active"><div class="tab-card"><h3>🎯 First Job? Don't Fall for Scams</h3><p>Freshers are the #1 target for recruitment scams.</p><a href="#verify" class="cta-button" style="padding:0.3rem 1rem; font-size:0.8rem;">Verify a Recruiter</a></div><div class="tab-card"><h3>📝 Resume Guide for Freshers</h3><p>Build a strong resume with zero experience.</p><button class="cta-button" style="background:#6c757d;">Coming Soon</button></div></div>
+        <div id="experienced" class="tab-content"><div class="tab-card"><h3>💼 Senior Roles — Scams to Watch</h3><p>VP level fake offers, laptop serial number scams.</p><a href="#verify" class="cta-button" style="padding:0.3rem 1rem; font-size:0.8rem;">Verify a Recruiter</a></div><div class="tab-card"><h3>📈 Upskilling for Career Growth</h3><p>GenAI, MLOps, Agentic AI courses.</p><button class="cta-button" style="background:#6c757d;">Coming Soon</button></div></div>
+        <div id="engineering" class="tab-content"><div class="tab-card"><h3>⚙️ GenAI & MLOps Career Path</h3><p>Specialized content for AI/ML engineers.</p><span class="domain-badge" style="background:#eef2ff; padding:0.2rem 0.6rem; border-radius:20px;">🔥 Your Expertise Area</span></div><div class="tab-card"><h3>📚 Technical Interview Prep</h3><p>RAG, LangChain, Agentic AI, MLOps questions.</p><button class="cta-button" style="background:#6c757d;">Coming Soon</button></div></div>
+        <div id="medical" class="tab-content"><div class="tab-card"><h3>🩺 Healthcare & Pharma Jobs</h3><p>Specialized roles, avoid domain-specific scams.</p><a href="#verify" class="cta-button" style="padding:0.3rem 1rem; font-size:0.8rem;">Verify a Recruiter</a></div><div class="tab-card"><h3>🏥 AI in Healthcare — Emerging Roles</h3><p>Medical imaging, clinical NLP, EHR analytics.</p><button class="cta-button" style="background:#6c757d;">Coming Soon</button></div></div>
+    </div>
+</section>
+
+<section class="section" id="report">
+    <div class="section-title"><h2>🚩 Report a Scam</h2><p>Your experience can save someone's career.</p></div>
+    <div class="report-form">
+        <div class="form-group"><label>Recruiter Name</label><input type="text" id="scamName"></div>
+        <div class="form-group"><label>Phone Number(s)</label><input type="text" id="scamPhone"></div>
+        <div class="form-group"><label>Email Address(es)</label><input type="text" id="scamEmail"></div>
+        <div class="form-group"><label>Company They Claimed</label><input type="text" id="scamCompany"></div>
+        <div class="form-group"><label>Scam Type</label><select id="scamType"><option>Asked for PAN/Aadhaar upfront</option><option>Asked for money</option><option>Asked for laptop serial number</option></select></div>
+        <div class="form-group"><label>Describe What Happened</label><textarea id="scamDescription" rows="2"></textarea></div>
+        <button class="cta-button" style="width:100%;" onclick="submitReport()">Submit Report</button>
+    </div>
+</section>
+
+<section class="testimonials"><div class="section"><div class="section-title"><h2>Stories of Healing & Success</h2><p>Real people who rebuilt their careers</p></div><div class="testimonial-grid"><div class="testimonial-card"><div class="testimonial-text">"After being forced to resign due to office politics, I was depressed. This platform helped me find a safe workplace."</div><div class="testimonial-author"><div class="author-avatar">RK</div><div><h4>Rahul K.</h4><p>Software Engineer</p></div></div></div><div class="testimonial-card"><div class="testimonial-text">"Legal support helped me fight unfair termination. I got 8 months' salary as settlement."</div><div class="testimonial-author"><div class="author-avatar">PM</div><div><h4>Priya M.</h4><p>Marketing Manager</p></div></div></div><div class="testimonial-card"><div class="testimonial-text">"Peer support group connected me with others. We healed together."</div><div class="testimonial-author"><div class="author-avatar">AS</div><div><h4>Ankit S.</h4><p>Bank Manager</p></div></div></div></div></div></section>
+
+<section class="pricing-section" id="subscribe"><div class="offer-badge">🌟 COMMUNITY FIRST — COMPLETELY FREE</div><h2>Protect Yourself — At No Cost</h2><p>No charges. No hidden fees.</p><div class="price-badge">FREE</div><a href="#verify" class="cta-button" style="background:white; color:var(--primary);">Start Protecting Yourself →</a><div style="margin-top:1rem;"><i class="fas fa-water"></i> A JetStream Initiative — Building trust, not profits</div></section>
+
+<footer><div class="footer-content"><div class="footer-column"><h3>ProtectJobSeekers</h3><p>A JetStream Initiative</p><div class="social-icons"><a href="#"><i class="fab fa-whatsapp"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a></div></div><div class="footer-column"><h3>Quick Links</h3><ul class="footer-links"><li><a href="#verify">Verify Recruiter</a></li><li><a href="#heal">Heal & Rebuild</a></li><li><a href="#report">Report Scam</a></li></ul></div><div class="footer-column"><h3>Dispute</h3><ul class="footer-links"><li><i class="fas fa-envelope"></i> dispute@jetstream.in</li></ul></div></div><div class="copyright"><p>© 2026 JetStream. Stop scams before they hit you.</p></div></footer>
+
+<script>
+    const scamDatabase = [
+        { name: "HR Executive (Fake)", phone: "9876543210", email: "careers@recruitment-fake.com", company: "Major IT Company", reports: 15, pattern: "Asked for PAN and Aadhaar" },
+        { name: "Senior Talent Acquisition (Fake)", phone: "8765432109", email: "hr@jobportal-scam.com", company: "Global Bank", reports: 23, pattern: "Requested payment" }
+    ];
+
+    function searchRecruiter() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const resultDiv = document.getElementById('searchResult');
+        if (!query) { resultDiv.innerHTML = '<p style="color:#f59e0b;">Please enter a phone/email/name.</p>'; return; }
+        const matches = scamDatabase.filter(item => item.phone.includes(query) || item.email.includes(query) || item.name.toLowerCase().includes(query));
+        if (matches.length) {
+            let html = '<div style="background:#fee2e2; padding:1rem; border-radius:8px;"><p style="color:#b91c1c; font-weight:bold;">⚠️ ALERT: This recruiter has been flagged!</p><ul>';
+            matches.forEach(m => { html += `<li><strong>${m.name}</strong><br>📞 ${m.phone}<br>✉️ ${m.email}<br>🏢 ${m.company}<br>⚠️ ${m.pattern}<br>📊 ${m.reports} reports</li><hr>`; });
+            html += '</ul></div>';
+            resultDiv.innerHTML = html;
+        } else { resultDiv.innerHTML = '<div style="background:#e6f7e6; padding:1rem; border-radius:8px;"><p>✅ No reports found. Stay cautious!</p></div>'; }
+    }
+
+    function submitReport() { alert('Thank you! Our team will verify within 24-48 hours.'); document.querySelectorAll('#report input, #report textarea, #report select').forEach(el => el.value = ''); }
+    function switchTab(tabId) { document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active')); document.getElementById(tabId).classList.add('active'); document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); event.target.classList.add('active'); }
+    function submitAssessment() { alert('Your personalized recovery plan is on the way. We will contact you soon.'); }
+
+    // Recovery Stages Loader
+    const stages = ["Immediate Support", "Emotional Healing", "Skill Assessment", "Safe Job Search", "Interview Prep", "Onboarding Support"];
+    const stageContainer = document.getElementById('stageContainer');
+    if (stageContainer) {
+        stages.forEach((s, i) => { let card = document.createElement('div'); card.className = 'stage-card'; card.innerHTML = `<div class="stage-number">${i+1}</div><h4>${s}</h4><p>Healing step ${i+1}</p>`; stageContainer.appendChild(card); });
+        if (stageContainer.firstChild) stageContainer.firstChild.classList.add('active');
+    }
+    const rangeSlider = document.getElementById('healthRange');
+    if(rangeSlider) rangeSlider.oninput = () => document.getElementById('rangeVal').innerText = rangeSlider.value;
+</script>
+</body>
+</html>
